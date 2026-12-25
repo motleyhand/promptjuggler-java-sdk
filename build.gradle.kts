@@ -1,6 +1,6 @@
 plugins {
     `java-library`
-    id("com.diffplug.spotless") version "7.0.2"
+    id("com.diffplug.spotless") version "8.12.0"
     id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
@@ -33,17 +33,17 @@ java {
 dependencies {
     // JSpecify nullness annotations on the hand-written facade. compileOnly: they live in
     // the bytecode for downstream null-checkers but impose no transitive dependency.
-    compileOnly("org.jspecify:jspecify:1.0.0")
+    compileOnly("org.jspecify:jspecify:1.0.1")
 
     // The generated client (com.promptjuggler.client) targets java.net.http (JDK built-in)
     // with Jackson serialization — these are its compile/runtime needs.
-    api("com.fasterxml.jackson.core:jackson-databind:2.18.2")
-    api("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2")
-    implementation("org.openapitools:jackson-databind-nullable:0.2.10")
+    api("com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    api("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1")
+    implementation("org.openapitools:jackson-databind-nullable:0.2.13")
     implementation("jakarta.annotation:jakarta.annotation-api:3.0.0")
     implementation("org.apache.httpcomponents:httpmime:4.5.14")
 
-    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
